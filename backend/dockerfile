@@ -1,0 +1,12 @@
+# OS and Node.js Runtime version
+FROM node:20-alpine 
+
+# Dependencies
+COPY ./package.json .
+COPY ./package-lock.json .
+
+RUN npm install
+
+COPY ./server.js .
+
+CMD ["node", "server.js"]
