@@ -1,6 +1,7 @@
 ### what is docker?
 #### Docker is a tool that lets you package your application and everything it needs (code, libraries, settings) into a single unit called a container. This makes it easy to run your application on any machine without worrying about compatibility issues.
 
+## for ignoring the env file or node_module file we create .dockerignore file
 ### Why use Docker?
 #### 1. Portability: Docker containers can run on any machine that has Docker installed, regardless of the underlying operating system or hardware.
 #### 2. Consistency: Docker ensures that your application runs the same way in development, testing, and production environments, reducing the chances of bugs and issues.
@@ -56,7 +57,11 @@ COPY ./package-lock.json .
 RUN npm install 
 
 # Copy the rest of the application code to the container right now in this project i have only one file which is server.js but in real world project we have many files and directories so we can copy all files and directories in the container using COPY command. in our case we will copy server.js file in the container.
-COPY ./server.js .
+
+# copy entire folder and add inside image
+COPY . .  
+    or 
+COPY ./server.js  
 
 # Tell Docker to run the application when the container starts. this command will run in the container and start the server.
 CMD ["node", "server.js"]

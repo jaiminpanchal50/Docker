@@ -1,12 +1,4 @@
-import express from 'express'
-
-const app = express()
-
-
-app.get('/',(req,res)=>{
-res.status(200).json({message:"Namste Bhaiyoo"})
-})
-
+import app from "./src/app.js"
 
 app.listen(3000,()=>{
     console.log("server is running on 3000")
